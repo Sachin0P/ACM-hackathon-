@@ -1,0 +1,59 @@
+[
+  {
+    "name": "Neon Labs",
+    "logo": "images/placeholder.svg",
+    "about": "Neon Labs crafts luminous AI tooling for job seekers and hiring teams.",
+    "culture": ["remote-first", "async", "product-led"],
+    "salary": "$120k-$150k"
+  },
+  {
+    "name": "GlassWave",
+    "logo": "images/placeholder.svg",
+    "about": "GlassWave builds cutting-edge UI for swipe-centric experiences.",
+    "culture": ["design-obsessed", "office vibe"],
+    "salary": "$90k-$115k"
+  },
+  {
+    "name": "SwipeRight Careers",
+    "logo": "images/placeholder.svg",
+    "about": "SwipeRight Careers matches ambitious talent with dream companies in real-time.",
+    "culture": ["fast-paced", "remote-friendly"],
+    "salary": "$110k-$140k"
+  },
+  {
+    "name": "VectorAI",
+    "logo": "images/placeholder.svg",
+    "about": "VectorAI ingests high-fidelity job data feeds from across the globe.",
+    "culture": ["data-first", "hybrid"],
+    "salary": "$105k-$135k"
+  },
+  {
+    "name": "PocketHire",
+    "logo": "images/placeholder.svg",
+    "about": "PocketHire designs mobile-first hiring experiences loved by candidates.",
+    "culture": ["mobile-centric", "experimentation"],
+    "salary": "$85k-$110k"
+  },
+  {
+    "name": "SyncStream",
+    "logo": "images/placeholder.svg",
+    "about": "SyncStream keeps hiring teams in sync with realtime updates.",
+    "culture": ["systems thinking", "onsite collaboration"],
+    "salary": "$115k-$140k"
+  },
+  {
+    "name": "Uptime Guild",
+    "logo": "images/placeholder.svg",
+    "about": "Uptime Guild makes infrastructure resilient for hackathons and beyond.",
+    "culture": ["remote", "reliability-driven"],
+    "salary": "$100k-$130k"
+  },
+  {
+    "name": "Insight Orbit",
+    "logo": "images/placeholder.svg",
+    "about": "Insight Orbit transforms candidate data into actionable insights.",
+    "culture": ["data storytelling", "hybrid"],
+    "salary": "$95k-$120k"
+  }
+]
+

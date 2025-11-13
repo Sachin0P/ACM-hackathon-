@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobTinder | Resume Upload</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="resume">
+    <main class="glass-card">
+      <h1>Upload Your Resume</h1>
+      <p>We will simulate extracting your top skills to power your swipe experience.</p>
+      <form id="resume-form">
+        <div class="input-group">
+          <label for="resume-file">Resume (PDF only)</label>
+          <input class="input-control" type="file" id="resume-file" accept="application/pdf" required />
+        </div>
+        <button class="btn btn-primary" type="submit">Process Resume</button>
+      </form>
+    </main>
+    <nav class="bottom-nav">
+      <a href="swipe.html" data-page="swipe">Home</a>
+      <a href="search.html" data-page="search">Search</a>
+      <a href="profile.html" data-page="profile">Profile</a>
+    </nav>
+    <script src="app.js" defer></script>
+  </body>
+</html>
+

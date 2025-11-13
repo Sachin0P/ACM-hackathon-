@@ -1,0 +1,311 @@
+openapi: 3.0.3
+info:
+  title: JobTinder API
+  version: 0.1.0
+  description: API contract for the JobTinder platform consumed by the vanilla frontend.
+servers:
+  - url: http://localhost:8000/api
+paths:
+  /auth/register/:
+    post:
+      summary: Register a new user
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, email, password, role]
+              properties:
+                username:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+                role:
+                  type: string
+                  enum: [candidate, recruiter]
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  username:
+                    type: string
+                  role:
+                    type: string
+  /auth/token/:
+    post:
+      summary: Obtain JWT token
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        "200":
+          description: Token pair
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access:
+                    type: string
+                  refresh:
+                    type: string
+  /auth/token/refresh/:
+    post:
+      summary: Refresh JWT token
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refresh]
+              properties:
+                refresh:
+                  type: string
+      responses:
+        "200":
+          description: Refreshed token pair
+  /jobs/:
+    get:
+      summary: Fetch ranked job feed
+      tags: [Jobs]
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: Ranked jobs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Job"
+  /jobs/{id}/:
+    get:
+      summary: Retrieve single job
+      tags: [Jobs]
+      parameters:
+        - $ref: "#/components/parameters/JobId"
+      responses:
+        "200":
+          description: Job detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+  /jobs/{id}/swipe/:
+    post:
+      summary: Swipe on a job card
+      tags: [Jobs]
+      parameters:
+        - $ref: "#/components/parameters/JobId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [direction]
+              properties:
+                direction:
+                  type: string
+                  enum: [like, dislike]
+      responses:
+        "200":
+          description: Swipe recorded
+  /jobs/{id}/quickapply/:
+    post:
+      summary: Submit a quick apply
+      tags: [Jobs]
+      parameters:
+        - $ref: "#/components/parameters/JobId"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+      responses:
+        "200":
+          description: Application stored
+  /jobs/{id}/onecard/:
+    get:
+      summary: Fetch compact card data
+      tags: [Jobs]
+      parameters:
+        - $ref: "#/components/parameters/JobId"
+      responses:
+        "200":
+          description: Card detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+  /jobs/{id}/match/{candidate_id}/:
+    get:
+      summary: Compute match score
+      tags: [Matching]
+      parameters:
+        - $ref: "#/components/parameters/JobId"
+        - name: candidate_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Match score
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  job:
+                    type: integer
+                  candidate:
+                    type: integer
+                  match:
+                    $ref: "#/components/schemas/Match"
+  /jobs/{id}/compare/{candidate_id}/:
+    get:
+      summary: Compare candidate to job requirements
+      tags: [Matching]
+      parameters:
+        - $ref: "#/components/parameters/JobId"
+        - name: candidate_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Skill comparison
+  /ingest/:
+    post:
+      summary: Run mock ingestion
+      tags: [Ingestion]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                limit:
+                  type: integer
+                  default: 5
+      responses:
+        "201":
+          description: Jobs ingested
+  /applications/:
+    get:
+      summary: List candidate applications
+      tags: [Applications]
+      responses:
+        "200":
+          description: Applications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Application"
+components:
+  parameters:
+    JobId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+  schemas:
+    Job:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        company:
+          type: string
+        location:
+          type: string
+        description:
+          type: string
+        salary_range:
+          type: string
+        skills:
+          type: array
+          items:
+            type: string
+        metadata:
+          type: object
+        created_by:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        match:
+          $ref: "#/components/schemas/Match"
+    Match:
+      type: object
+      properties:
+        composite_score:
+          type: number
+        overlap_score:
+          type: number
+        questionnaire_score:
+          type: number
+        matched_skills:
+          type: array
+          items:
+            type: string
+        missing_skills:
+          type: array
+          items:
+            type: string
+    Application:
+      type: object
+      properties:
+        id:
+          type: integer
+        job:
+          type: integer
+        message:
+          type: string
+        status:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+

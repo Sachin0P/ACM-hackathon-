@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobTinder | Search</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="search">
+    <main class="glass-card">
+      <h1>Discover Roles</h1>
+      <p>Filter by title, skill, or company to refine your results.</p>
+      <form id="search-form">
+        <div class="search-group">
+          <input class="input-control" type="text" name="title" placeholder="Search by title" />
+          <input class="input-control" type="text" name="skill" placeholder="Skill keywords" />
+          <input class="input-control" type="text" name="company" placeholder="Company name" />
+        </div>
+      </form>
+    </main>
+    <section class="list" id="search-results"></section>
+    <nav class="bottom-nav">
+      <a href="swipe.html" data-page="swipe">Home</a>
+      <a href="search.html" data-page="search">Search</a>
+      <a href="profile.html" data-page="profile">Profile</a>
+    </nav>
+    <script src="app.js" defer></script>
+  </body>
+</html>
+

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobTinder | Profile</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="profile">
+    <main class="glass-card">
+      <h1>Your Profile</h1>
+      <p>Email: <span id="profile-email"></span></p>
+      <p>Name: <span id="profile-name"></span></p>
+      <p>Resume: <span id="profile-resume"></span></p>
+      <div class="input-group">
+        <label>Skills</label>
+        <div id="profile-skill-list"></div>
+      </div>
+    </main>
+    <section class="list">
+      <div class="list-item">
+        <h2>Wishlist</h2>
+        <div id="wishlist-list"></div>
+      </div>
+      <div class="list-item">
+        <h2>Disliked</h2>
+        <div id="disliked-list"></div>
+      </div>
+      <div class="list-item">
+        <h2>Applications</h2>
+        <div id="applications-list"></div>
+      </div>
+    </section>
+    <nav class="bottom-nav">
+      <a href="swipe.html" data-page="swipe">Home</a>
+      <a href="search.html" data-page="search">Search</a>
+      <a href="profile.html" data-page="profile">Profile</a>
+    </nav>
+    <script src="app.js" defer></script>
+  </body>
+</html>
+

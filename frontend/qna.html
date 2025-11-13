@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobTinder | Questionnaire</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="qna">
+    <main class="glass-card">
+      <h1>Tell Us About You</h1>
+      <p>Answer a few questions so we can personalize your job feed.</p>
+      <form id="qna-form">
+        <div class="input-group">
+          <label for="experience">Years of Experience</label>
+          <select class="input-control" id="experience" data-question="experience">
+            <option value="">Select experience</option>
+            <option value="0-2">0-2 years</option>
+            <option value="3-5">3-5 years</option>
+            <option value="6-8">6-8 years</option>
+            <option value="8+">8+ years</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="workStyle">Preferred Work Style</label>
+          <select class="input-control" id="workStyle" data-question="workStyle">
+            <option value="">Choose</option>
+            <option value="remote">Remote</option>
+            <option value="hybrid">Hybrid</option>
+            <option value="onsite">On-site</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Preferred Working Environment</label>
+          <div class="chip-group">
+            <label class="chip">
+              <input type="checkbox" hidden data-question="preferredEnvironment" value="remote" /> Remote friendly
+            </label>
+            <label class="chip">
+              <input type="checkbox" hidden data-question="preferredEnvironment" value="hybrid" /> Hybrid collaboration
+            </label>
+            <label class="chip">
+              <input type="checkbox" hidden data-question="preferredEnvironment" value="onsite" /> On-site vibe
+            </label>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="roleFocus">Target Role</label>
+          <select class="input-control" id="roleFocus" data-question="roleFocus">
+            <option value="">Select role</option>
+            <option value="backend">Backend</option>
+            <option value="frontend">Frontend</option>
+            <option value="fullstack">Full Stack</option>
+            <option value="data">Data</option>
+            <option value="product">Product</option>
+            <option value="design">Design</option>
+            <option value="devops">DevOps</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Preferred Team Size</label>
+          <div class="chip-group">
+            <label class="chip">
+              <input type="radio" hidden name="teamSize" data-question="teamSize" value="startup" /> Startup (&lt;50)
+            </label>
+            <label class="chip">
+              <input type="radio" hidden name="teamSize" data-question="teamSize" value="scaleup" /> Scale-up
+            </label>
+            <label class="chip">
+              <input type="radio" hidden name="teamSize" data-question="teamSize" value="enterprise" /> Enterprise
+            </label>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Preferred Job Level</label>
+          <div class="chip-group">
+            <label class="chip">
+              <input type="radio" hidden name="jobLevel" data-question="jobLevel" value="junior" /> Junior
+            </label>
+            <label class="chip">
+              <input type="radio" hidden name="jobLevel" data-question="jobLevel" value="mid" /> Mid-level
+            </label>
+            <label class="chip">
+              <input type="radio" hidden name="jobLevel" data-question="jobLevel" value="senior" /> Senior
+            </label>
+            <label class="chip">
+              <input type="radio" hidden name="jobLevel" data-question="jobLevel" value="lead" /> Lead / Principal
+            </label>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Top Skills (select up to 5)</label>
+          <p class="help-text">Tap to highlight the skills you feel strongest about.</p>
+          <div class="chip-group" id="preferred-skills-container"></div>
+        </div>
+        <div class="input-group">
+          <label for="careerGoal">Dream Project or Career Goal</label>
+          <textarea
+            class="input-control"
+            id="careerGoal"
+            data-question="careerGoal"
+            placeholder="e.g. Build real-time talent matching products with AI insights"
+          ></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Submit &amp; Continue</button>
+      </form>
+    </main>
+    <nav class="bottom-nav">
+      <a href="swipe.html" data-page="swipe">Home</a>
+      <a href="search.html" data-page="search">Search</a>
+      <a href="profile.html" data-page="profile">Profile</a>
+    </nav>
+    <script src="app.js" defer></script>
+  </body>
+</html>
+

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobTinder | Company</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="company">
+    <main class="glass-card">
+      <h1 id="company-name">Company</h1>
+      <p id="company-role"></p>
+      <div class="input-group">
+        <label>About</label>
+        <p id="company-about"></p>
+      </div>
+      <div class="input-group">
+        <label>Role Snapshot</label>
+        <p id="company-meta"></p>
+      </div>
+      <div class="input-group">
+        <label>Salary</label>
+        <p id="company-salary"></p>
+      </div>
+      <div class="input-group">
+        <label>Required Skills</label>
+        <div id="company-skills"></div>
+      </div>
+      <div class="swipe-actions">
+        <button class="btn btn-outline" data-back-to-swipe>Back to Swipe</button>
+        <button class="btn btn-primary" data-apply-job>Apply</button>
+      </div>
+    </main>
+    <nav class="bottom-nav">
+      <a href="swipe.html" data-page="swipe">Home</a>
+      <a href="search.html" data-page="search">Search</a>
+      <a href="profile.html" data-page="profile">Profile</a>
+    </nav>
+    <script src="app.js" defer></script>
+  </body>
+</html>
+

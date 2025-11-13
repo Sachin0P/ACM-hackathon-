@@ -1,0 +1,75 @@
+[
+  {
+    "title": "AI Product Engineer",
+    "company": "Neon Labs",
+    "location": "Remote",
+    "description": "Drive AI-forward product experiences and ship rapid experiments for candidate discovery.",
+    "salary_range": "$120k-$150k",
+    "skills": ["Python", "TensorFlow", "Django", "Product Thinking"],
+    "metadata": { "workStyle": "remote", "focus": "data", "level": "senior" }
+  },
+  {
+    "title": "Frontend Experience Designer",
+    "company": "GlassWave",
+    "location": "Noida",
+    "description": "Shape glassmorphism-driven user interactions for swipe-based job experiences.",
+    "salary_range": "$90k-$115k",
+    "skills": ["JavaScript", "CSS", "HTML", "Animations"],
+    "metadata": { "workStyle": "onsite", "focus": "design", "level": "mid" }
+  },
+  {
+    "title": "Full Stack Matchmaker",
+    "company": "SwipeRight Careers",
+    "location": "Remote",
+    "description": "Own the matchmaking APIs and slick UI powering JobTinder.",
+    "salary_range": "$110k-$140k",
+    "skills": ["Python", "Django", "PostgreSQL", "JavaScript"],
+    "metadata": { "workStyle": "remote", "focus": "fullstack", "level": "senior" }
+  },
+  {
+    "title": "Data Ingestion Lead",
+    "company": "VectorAI",
+    "location": "Hybrid - Gurgaon",
+    "description": "Build resilient pipelines that bring new job feeds into the platform daily.",
+    "salary_range": "$105k-$135k",
+    "skills": ["Python", "Airflow", "Kafka", "SQL"],
+    "metadata": { "workStyle": "hybrid", "focus": "data", "level": "senior" }
+  },
+  {
+    "title": "Mobile-first UX Specialist",
+    "company": "PocketHire",
+    "location": "Bangalore",
+    "description": "Prototype neon-themed swipe interactions optimized for candidates on the go.",
+    "salary_range": "$85k-$110k",
+    "skills": ["UX Research", "Figma", "Prototyping", "CSS"],
+    "metadata": { "workStyle": "hybrid", "focus": "design", "level": "mid" }
+  },
+  {
+    "title": "Realtime Matching Engineer",
+    "company": "SyncStream",
+    "location": "Noida",
+    "description": "Deliver realtime websocket updates for recruiter-candidate matchmaking dashboards.",
+    "salary_range": "$115k-$140k",
+    "skills": ["Python", "Redis", "WebSockets", "Celery"],
+    "metadata": { "workStyle": "onsite", "focus": "backend", "level": "senior" }
+  },
+  {
+    "title": "DevOps Reliability Specialist",
+    "company": "Uptime Guild",
+    "location": "Remote",
+    "description": "Maintain resilient CI/CD pipelines and infrastructure for hackathon deployments.",
+    "salary_range": "$100k-$130k",
+    "skills": ["Docker", "Kubernetes", "CI/CD", "Monitoring"],
+    "metadata": { "workStyle": "remote", "focus": "devops", "level": "senior" }
+  },
+  {
+    "title": "Talent Analytics Engineer",
+    "company": "Insight Orbit",
+    "location": "Hybrid - Pune",
+    "description": "Analyze candidate signals to recommend swipe order and feedback loops.",
+    "salary_range": "$95k-$120k",
+    "skills": ["Python", "Pandas", "Data Visualization", "SQL"],
+    "metadata": { "workStyle": "hybrid", "focus": "data", "level": "mid" }
+  }
+]
+
